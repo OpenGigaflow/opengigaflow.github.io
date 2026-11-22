@@ -1,0 +1,42 @@
+# OpenGigaflow project website
+
+Static site for [OpenGigaflow](https://github.com/OpenGigaflow/OpenGigaflow): a landing page and the announcement
+post. Plain HTML and CSS, no build step.
+
+## Layout
+
+- `index.html`: landing page.
+- `blog/announcing-opengigaflow.html`: the announcement post (draft). Unfinished pieces are marked with
+  `class="todo"` and `class="placeholder"`.
+- `assets/style.css`, `assets/rollouts.js`: shared styles and the town replay switcher.
+- `rollouts/agents_50/`, `rollouts/agents_150/`: one interactive replay page per CARLA town (`Town01.html` ...
+  `Town10HD.html`), loaded on demand by the post.
+- `tools/make_rollouts.sh`: regenerates the replay pages.
+
+## Preview
+
+```bash
+python3 -m http.server 8000
+# open http://127.0.0.1:8000/
+```
+
+## Hosting
+
+GitHub Pages serves `main` of this repository at `opengigaflow.github.io` once the repository is public. `.nojekyll`
+turns off Jekyll processing.
+
+## Regenerating the replays
+
+The replay pages are the simulator's own evaluation replays: the `selfplay_fast` benchmark settings on the 8 CARLA
+towns, one scenario per town, 2 minutes each, with the released seed-1000 model
+(`weights/opengigaflow_v_1_0_0_seed_1000`).
+
+1. Check out the `ev/replay-fit-map-view` branch of the simulator repository (it makes replay pages open with the
+   whole map in view), create its environment and build it as described in its README.
+2. Run `tools/make_rollouts.sh /path/to/OpenGigaflow`.
+
+The pages are about 16 MB per town at 50 agents and 50 MB at 150 agents.
+
+## Benchmark table
+
+The numbers in the post's results table are copied from the Performance section of the simulator repository's README.

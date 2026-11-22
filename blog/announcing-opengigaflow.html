@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Announcing OpenGigaflow</title>
+  <meta name="description" content="An open-source training framework and corresponding set of agents that are near-SOTA on planning benchmarks.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../">Open<span>Gigaflow</span></a>
+      <nav class="site-nav">
+        <a href="announcing-opengigaflow.html">Blog</a>
+        <a href="../#quickstart">Quickstart</a>
+        <a href="https://github.com/OpenGigaflow/OpenGigaflow">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="narrow post-header">
+      <h1>Announcing OpenGigaflow</h1>
+      <p class="meta">Valeo, KE:SAI, and NYU · <span class="badge">Draft</span></p>
+    </div>
+
+    <article class="narrow prose">
+      <p class="tldr">
+        <strong>TLDR:</strong> We have built an open-source training framework and corresponding set of
+        agents that are near-SOTA on planning benchmarks.
+      </p>
+
+      <p>
+        The field of planning in autonomous driving has traditionally been dominated by rule-based
+        planning and imitation learning <span class="todo">cite: PDM</span>. While these approaches work
+        well for regular driving, they struggle to generalize zero-shot to new scenarios
+        <span class="todo">cite: DriveLM</span>.
+      </p>
+
+      <p>
+        Last year, Apple shocked the industry by demonstrating that large-scale self-play reinforcement
+        learning, trained with just synthetic data, produces policies that can zero-shot generalize to
+        new scenarios. Their policy GIGAFLOW achieved state-of-the-art zero-shot planning performance on
+        the community’s standard planning benchmarks, offering a promising new direction to solve the
+        long-tail scenarios that have plagued the field for over a decade.
+      </p>
+
+      <p>
+        Despite their appeal, there unfortunately is still no canonical implementation of these ideas,
+        preventing the virtuous cycle of open-source development that has accelerated fields like
+        computer vision and language modeling. While industry teams were able to reproduce GIGAFLOW
+        <span class="todo">cite: TerraZero</span>, this left academics unable to contribute further to
+        the planning frontier as the associated cost of reproducing and building upon GIGAFLOW was too
+        high. Initial efforts by the academic community
+        <span class="todo">cite: GPUDrive, PufferDrive, maybe the Bosch thing</span> produced weaker
+        policies that did not exhibit the same zero-shot generalization capabilities.
+      </p>
+
+      <p>
+        After a year of hard work and a collaborative effort between Valeo, KE:SAI, and NYU, we are
+        excited to announce OpenGigaflow, which closes this open-source gap and brings it down to just a
+        day of training instead of a week. OpenGigaflow is a set of environments, training code, and
+        pre-trained models that matches the benchmark performance of GIGAFLOW, TerraZero, and DriveZero.
+      </p>
+
+      <p>
+        OpenGigaflow uses efficient C code to simulate millions of steps of agent experience per second
+        to create diverse driving experience.
+      </p>
+
+      <figure>
+        <div class="placeholder chart">TODO: TerraZero-style graph of how fast we train</div>
+      </figure>
+
+      <p>
+        Scaling to a trillion training steps on the KE:SAI cluster, our agents learn generalizable
+        driving skills that transfer across benchmarks and set a near-SOTA score across every benchmark
+        before any benchmark-specific fine-tuning. To get a sense of the agent robustness, the below
+        scenario can be run for <span class="todo">X</span> simulated years between collisions, or
+        equivalently <span class="todo">X</span> million kilometers. You can explore a random sample of
+        our policy rollouts <span class="todo">link: here</span> (random! No cherry-picking!).
+      </p>
+
+      <figure class="rollouts" id="rollouts">
+        <div class="rollout-controls">
+          <div class="segmented" data-group="density" role="group" aria-label="Traffic density">
+            <button type="button" data-value="agents_50" aria-pressed="true">50 agents</button>
+            <button type="button" data-value="agents_150" aria-pressed="false">150 agents</button>
+          </div>
+          <div class="segmented" data-group="town" role="group" aria-label="Town">
+            <button type="button" data-value="Town01" aria-pressed="true">Town 1</button>
+            <button type="button" data-value="Town02" aria-pressed="false">Town 2</button>
+            <button type="button" data-value="Town03" aria-pressed="false">Town 3</button>
+            <button type="button" data-value="Town04" aria-pressed="false">Town 4</button>
+            <button type="button" data-value="Town05" aria-pressed="false">Town 5</button>
+            <button type="button" data-value="Town06" aria-pressed="false">Town 6</button>
+            <button type="button" data-value="Town07" aria-pressed="false">Town 7</button>
+            <button type="button" data-value="Town10HD" aria-pressed="false">Town 10</button>
+          </div>
+        </div>
+        <div class="rollout-frame">
+          <button type="button" class="rollout-load">
+            <strong>Load interactive replay</strong>
+            <span class="rollout-load-size"></span>
+          </button>
+          <iframe title="Interactive policy rollout" hidden></iframe>
+        </div>
+        <figcaption>
+          Two minutes of self-play in each of the 8 CARLA towns. Scroll to zoom, drag to pan, click an
+          agent to follow it. <a class="rollout-open" href="#" target="_blank" rel="noopener">Open full screen</a>
+        </figcaption>
+      </figure>
+
+      <p>
+        Now, while going millions of kilometers between collisions is exciting, these are self-play
+        results, of agents playing against agents they are trained with, so they don’t reflect
+        generalization. On standard benchmarks for evaluating driving policies, our agents are also
+        zero-shot state-of-the-art.
+      </p>
+
+      <div class="table-scroll results">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Type</th>
+              <th>Zero-shot</th>
+              <th>Open</th>
+              <th>nuPlan Val14 reactive (CLS)</th>
+              <th>nuPlan Val14 non-reactive (CLS)</th>
+              <th>CARLA longest6 v1 (DS)</th>
+              <th>CARLA longest6 v2 (DS)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="ours"><td>OpenGigaflow 1.0.0</td><td>RL</td><td>✓</td><td>✓</td><td>91.8</td><td>87.5</td><td>90 ± 4</td><td>61 ± 5</td></tr>
+            <tr><td>GIGAFLOW</td><td>RL</td><td>✓</td><td>✗</td><td>93.8</td><td>–</td><td>92 ± 2</td><td>–</td></tr>
+            <tr><td>TerraZero</td><td>RL</td><td>✗</td><td>✗</td><td>94.2</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>CaRL</td><td>RL</td><td>✗</td><td>✓</td><td>93.1</td><td>93.9</td><td>–</td><td>64 ± 2</td></tr>
+            <tr><td>PDM-Closed</td><td>Rule</td><td>✗</td><td>✓</td><td>92.1</td><td>92.8</td><td>–</td><td>–</td></tr>
+            <tr><td>Diffusion Planner</td><td>IL</td><td>✗</td><td>✓</td><td>82.7</td><td>89.6</td><td>–</td><td>–</td></tr>
+            <tr><td>PlanTF</td><td>IL</td><td>✗</td><td>✓</td><td>76.1</td><td>84.6</td><td>–</td><td>–</td></tr>
+            <tr><td>PlanT</td><td>IL</td><td>✗</td><td>✓</td><td>–</td><td>–</td><td>81 ± 7</td><td>62 ± 2</td></tr>
+            <tr><td>TF++ Expert</td><td>Rule</td><td>✗</td><td>✓</td><td>–</td><td>–</td><td>83 ± 1</td><td>–</td></tr>
+            <tr><td>TransFuser Expert</td><td>Rule</td><td>✗</td><td>✓</td><td>–</td><td>–</td><td>77 ± 2</td><td>–</td></tr>
+            <tr><td>PDM-Lite</td><td>Rule</td><td>✗</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>73</td></tr>
+            <tr><td>Roach</td><td>RL</td><td>✗</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>22 ± 14</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        OpenGigaflow numbers are the mean over 3 training seeds. CLS is the nuPlan closed-loop score and
+        DS the CARLA driving score; a dash means no reported result. The CaRL nuPlan entries are tuned
+        for nuPlan. <span class="todo">AlpaSim results</span>
+      </p>
+
+      <p>
+        What does this all enable? Our hope is that these agents form a foundation for the next
+        generation of motion planners. You can rapidly fine-tune them to solve new benchmarks
+        <span class="todo">cite</span>. You can mix them with human data to create behavioral agents
+        <span class="todo">cite</span>. Or you can use them as a capable teacher for an end-to-end
+        driving policy.
+      </p>
+
+      <p>
+        OpenGigaflow is just the beginning. Our agents are still post-perceptual agents operating in a
+        simplified box-world. Though this captures much of the complexity of driving, there is still
+        plenty of work left to build capable end-to-end drivers or to fully capture the long tail. Our
+        hope is that OpenGigaflow can accelerate these efforts by providing a capable motion planning
+        base. We are looking forward to seeing what the open-source community builds atop these tools as
+        we continue to chase the goal of superhuman self-driving.
+      </p>
+
+      <h2>Videos</h2>
+      <ul>
+        <li><span class="todo">video</span> Click through where you can see all the cars driving around the 8 towns for some very long length of time</li>
+        <li><span class="todo">video</span> Click through of agents negotiating some complex scenes
+          <ul>
+            <li>Super crowded scene</li>
+            <li>Bottleneck / multi-lane closure</li>
+            <li>CARLA/nuPlan highlights</li>
+            <li>AlpaSim highlights</li>
+          </ul>
+        </li>
+        <li><span class="todo">video</span> Somebody driving around the city with a wheel</li>
+      </ul>
+
+      <h2>Technical Overview</h2>
+      <p>Things we did to make this happen.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">OpenGigaflow · Valeo, KE:SAI, and NYU · Apache 2.0 License</div>
+  </footer>
+  <script src="../assets/rollouts.js"></script>
+</body>
+</html>

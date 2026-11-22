@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenGigaflow</title>
+  <meta name="description" content="An open-source training framework and set of self-play driving agents that are near state of the art on planning benchmarks.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="./">Open<span>Gigaflow</span></a>
+      <nav class="site-nav">
+        <a href="blog/announcing-opengigaflow.html">Blog</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="https://github.com/OpenGigaflow/OpenGigaflow">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Open-source self-play for driving</p>
+      <h1>Robust driving agents from self-play, trained in a day.</h1>
+      <p class="lede">
+        OpenGigaflow is a set of environments, training code, and pre-trained models for large-scale
+        self-play reinforcement learning in driving. A collaboration between Valeo, KE:SAI, and NYU.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="blog/announcing-opengigaflow.html">Read the announcement</a>
+        <a class="button" href="https://github.com/OpenGigaflow/OpenGigaflow">View on GitHub</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cards">
+        <div class="card">
+          <h3>Fast C simulator</h3>
+          <p>A C engine simulates millions of steps of agent experience per second, with up to 150 agents per environment.</p>
+        </div>
+        <div class="card">
+          <h3>Self-play training</h3>
+          <p>One shared policy learns from self-play alone on 128 augmented CARLA town maps, without human driving data.</p>
+        </div>
+        <div class="card">
+          <h3>Benchmark evaluation</h3>
+          <p>Built-in self-play benchmarks plus co-simulation with nuPlan and the CARLA leaderboard.</p>
+        </div>
+        <div class="card">
+          <h3>Pre-trained models</h3>
+          <p>Trained checkpoints ship with the repository, ready to evaluate or fine-tune.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <h2>Quickstart</h2>
+<pre><code>git clone https://github.com/OpenGigaflow/OpenGigaflow.git &amp;&amp; cd OpenGigaflow
+uv venv &amp;&amp; source .venv/bin/activate
+uv pip install -e .
+python setup.py build_ext --inplace --force
+
+opengigaflow train train.data_dir=experiments/my_run</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Latest</h2>
+      <a class="post-link" href="blog/announcing-opengigaflow.html">
+        <p class="meta">Announcement <span class="badge">Draft</span></p>
+        <h3>Announcing OpenGigaflow</h3>
+        <p>An open-source training framework and corresponding set of agents that are near-SOTA on planning benchmarks.</p>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">OpenGigaflow · Valeo, KE:SAI, and NYU · Apache 2.0 License</div>
+  </footer>
+</body>
+</html>
