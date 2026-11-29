@@ -28,20 +28,22 @@
     <article class="narrow prose">
       <p class="tldr">
         <strong>TLDR:</strong> We have built an open-source training framework and corresponding set of
-        agents that are near-SOTA on planning benchmarks.
+        agents that are zero-shot near-SOTA across planning benchmarks. Our agents are trained entirely on
+        synthetic data by driving around in self-play on CARLA maps. We provide an overview of the
+        performance of our agents, the simulator, and visualizations of their behavior.
       </p>
 
       <p>
         The field of planning in autonomous driving has traditionally been dominated by rule-based
-        planning and imitation learning <span class="todo">cite: PDM</span>. While these approaches work
+        planning and imitation learning (<a href="https://arxiv.org/abs/2306.07962">Dauner et al., 2023</a>). While these approaches work
         well for regular driving, they struggle to generalize zero-shot to new scenarios
-        <span class="todo">cite: DriveLM</span>.
+        (<a href="https://openaccess.thecvf.com/content/CVPR2026/html/Nguyen_LEAD_Minimizing_Learner-Expert_Asymmetry_in_End-to-End_Driving_CVPR_2026_paper.html">Nguyen et al., 2026</a>).
       </p>
 
       <p>
         Last year, Apple shocked the industry by demonstrating that large-scale self-play reinforcement
         learning, trained with just synthetic data, produces policies that can zero-shot generalize to
-        new scenarios. Their policy GIGAFLOW achieved state-of-the-art zero-shot planning performance on
+        new scenarios. Their policy <a href="https://arxiv.org/abs/2502.03349">GIGAFLOW</a> achieved state-of-the-art zero-shot planning performance on
         the community’s standard planning benchmarks, offering a promising new direction to solve the
         long-tail scenarios that have plagued the field for over a decade.
       </p>
@@ -50,10 +52,12 @@
         Despite their appeal, there unfortunately is still no canonical implementation of these ideas,
         preventing the virtuous cycle of open-source development that has accelerated fields like
         computer vision and language modeling. While industry teams were able to reproduce GIGAFLOW
-        <span class="todo">cite: TerraZero</span>, this left academics unable to contribute further to
+        (<a href="https://arxiv.org/abs/2607.13028">Wu et al., 2026</a>), this left academics unable to contribute further to
         the planning frontier as the associated cost of reproducing and building upon GIGAFLOW was too
         high. Initial efforts by the academic community
-        <span class="todo">cite: GPUDrive, PufferDrive, maybe the Bosch thing</span> produced weaker
+        (<a href="https://arxiv.org/abs/2408.01584">GPUDrive</a>,
+        <a href="https://github.com/Emerge-Lab/PufferDrive">PufferDrive</a>,
+        <a href="https://neurips.cc/virtual/2026/poster/139295">Distelzweig et al., 2026</a>) produced weaker
         policies that did not exhibit the same zero-shot generalization capabilities.
       </p>
 
@@ -79,7 +83,7 @@
         before any benchmark-specific fine-tuning. To get a sense of the agent robustness, the below
         scenario can be run for <span class="todo">X</span> simulated years between collisions, or
         equivalently <span class="todo">X</span> million kilometers. You can explore a random sample of
-        our policy rollouts <span class="todo">link: here</span> (random! No cherry-picking!).
+        our policy rollouts (random! No cherry-picking!).
       </p>
 
       <figure class="rollouts" id="rollouts">
@@ -188,6 +192,15 @@
 
       <h2>Technical Overview</h2>
       <p>Things we did to make this happen.</p>
+
+      <h2 id="citation">Citation</h2>
+      <p>If you use OpenGigaflow in your work, please cite it as:</p>
+<pre><code>@misc{opengigaflow2026,
+  title        = {OpenGigaflow},
+  author       = {AUTHORS},
+  year         = {2026},
+  howpublished = {\url{https://github.com/OpenGigaflow/OpenGigaflow}}
+}</code></pre>
     </article>
   </main>
 

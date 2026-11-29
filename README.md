@@ -10,7 +10,8 @@ post. Plain HTML and CSS, no build step.
   `class="todo"` and `class="placeholder"`.
 - `assets/style.css`, `assets/rollouts.js`: shared styles and the town replay switcher.
 - `rollouts/agents_50/`, `rollouts/agents_150/`: one interactive replay page per CARLA town (`Town01.html` ...
-  `Town10HD.html`), loaded on demand by the post.
+  `Town10HD.html`). The post loads the first one (Town 1, 50 agents) by itself as the reader scrolls towards
+  it, and the others when selected.
 - `tools/make_rollouts.sh`: regenerates the replay pages.
 
 ## Preview

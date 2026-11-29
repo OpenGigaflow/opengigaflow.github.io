@@ -1,10 +1,11 @@
-// Town replay switcher: nothing is downloaded until the reader asks for it.
+// Town replay switcher: the first replay loads by itself once the figure is about to scroll into view.
 (function () {
   const figure = document.getElementById('rollouts');
   if (!figure) return;
 
   const ROLLOUT_DIR = '../rollouts';
   const DOWNLOAD_SIZE_LABEL = { agents_50: 'about 12 MB', agents_150: 'about 38 MB' };
+  const AUTOLOAD_MARGIN = '800px 0px';
 
   const frame = figure.querySelector('iframe');
   const loadButton = figure.querySelector('.rollout-load');
@@ -35,12 +36,25 @@
     });
   });
 
-  loadButton.addEventListener('click', () => {
+  function startReplay() {
+    if (replayRequested) return;
     replayRequested = true;
     loadButton.hidden = true;
     frame.hidden = false;
     showSelection();
-  });
+  }
 
+  loadButton.addEventListener('click', startReplay);
   showSelection();
+
+  if (!('IntersectionObserver' in window)) {
+    startReplay();
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    startReplay();
+  }, { rootMargin: AUTOLOAD_MARGIN });
+  observer.observe(figure);
 })();
