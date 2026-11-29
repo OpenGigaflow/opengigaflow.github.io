@@ -6,8 +6,7 @@ post. Plain HTML and CSS, no build step.
 ## Layout
 
 - `index.html`: landing page.
-- `blog/announcing-opengigaflow.html`: the announcement post (draft). Unfinished pieces are marked with
-  `class="todo"` and `class="placeholder"`.
+- `blog/announcing-opengigaflow.html`: the announcement post.
 - `assets/style.css`, `assets/rollouts.js`: shared styles and the town replay switcher. The replay pages start
   playing by themselves.
 - `rollouts/agents_50/`, `rollouts/agents_150/`: one interactive replay page per CARLA town (`Town01.html` ...
