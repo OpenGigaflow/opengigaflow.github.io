@@ -220,17 +220,89 @@
       </p>
 
       <h2>Videos</h2>
-      <ul>
-        <li><span class="todo">video</span> Click through of agents negotiating some complex scenes
-          <ul>
-            <li>Super crowded scene</li>
-            <li>Bottleneck / multi-lane closure</li>
-            <li>CARLA/nuPlan highlights</li>
-            <li>AlpaSim highlights</li>
-          </ul>
-        </li>
-        <li><span class="todo">video</span> Somebody driving around the city with a wheel</li>
-      </ul>
+
+      <h3>Hard scenarios</h3>
+      <p>
+        Hand-built situations on snippets of the CARLA maps, driven by the same frozen policy. Pick a
+        scenario to watch it. We include the ones the policy does not solve yet.
+      </p>
+        <figure class="gallery">
+          <div class="gallery-rail" role="group" aria-label="Scenario">
+            <button type="button" aria-pressed="true" data-src="../videos/scenarios/stale_oncoming_short_town03.mp4"
+                    data-caption="Traffic ahead is stuck. The policy moves into the oncoming lane to get past it.">
+              <strong>Stopped traffic</strong><span>Passes a stalled queue through the oncoming lane</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/stale_highway_bottleneck_town04.mp4"
+                    data-caption="Part of the highway is closed. Every car in the scene is driven by the same policy.">
+              <strong>Highway bottleneck</strong><span>Part of the highway is closed</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/unprotected_left_town05.mp4"
+                    data-caption="A left turn across a busy stream of oncoming traffic, with no protected signal phase.">
+              <strong>Unprotected left</strong><span>Turns across busy oncoming traffic</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ped_dart_town01.mp4"
+                    data-caption="A pedestrian suddenly steps into the road in front of the car.">
+              <strong>Pedestrian darts out</strong><span>A pedestrian steps into the road</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ebrake_cutin_town06.mp4"
+                    data-caption="A scripted car cuts in front and immediately brakes hard. The other cars follow fixed scripts here, since a brake test needs a car that misbehaves on purpose.">
+              <strong>Cut-in and brake</strong><span>A car cuts in, then brakes hard</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ebrake_lead_tight_town06.mp4"
+                    data-caption="The scripted lead car slams its brakes at close range.">
+              <strong>Lead car slams brakes</strong><span>Close following, sudden stop</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/reverse_unpark_town01.mp4"
+                    data-caption="Getting out of a parallel parking spot, starting in reverse.">
+              <strong>Leaving a parking spot</strong><span>Reverses out of a parallel spot</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/stale_highway_short_blockade_town04.mp4"
+                    data-caption="A short stretch of the highway is blocked. The policy does not get through this one.">
+              <strong>Highway blockade<span class="gallery-tag">unsolved</span></strong><span>A short stretch of lanes is closed</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/stale_detour_sparse_town05.mp4"
+                    data-caption="The road ahead is fully closed and the only way on is a detour. The policy does not find it.">
+              <strong>Road closure<span class="gallery-tag">unsolved</span></strong><span>The whole road is closed</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/parallel_park_town01.mp4"
+                    data-caption="The goal is inside a parallel parking spot. The policy does not complete the manoeuvre.">
+              <strong>Parallel parking<span class="gallery-tag">unsolved</span></strong><span>Backing into a tight spot</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/tight_unpark_town01.mp4"
+                    data-caption="A tighter version of the parking exit. The policy does not get out.">
+              <strong>Tight parking exit<span class="gallery-tag">unsolved</span></strong><span>A tighter parking spot</span>
+            </button>
+          </div>
+          <div class="gallery-stage">
+            <video muted loop playsinline controls preload="none"></video>
+            <figcaption class="gallery-caption" aria-live="polite"></figcaption>
+          </div>
+        </figure>
+
+      <h3>Behind the wheel</h3>
+      <p>
+        The policy driving a 3D rendering of the towns, with its steering shown on a physical wheel.
+      </p>
+        <figure class="gallery">
+          <div class="gallery-rail" role="group" aria-label="Town">
+            <button type="button" aria-pressed="true" data-src="../videos/wheel/town01.mp4"
+                    data-caption="A modified Town 1 with cars parked along one side, so the policy has to use the oncoming lane.">
+              <strong>Town 1</strong><span>Parked cars force it into the oncoming lane</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/wheel/town04.mp4"
+                    data-caption="A modified Town 4 where roadworks narrow the highway from four lanes to one.">
+              <strong>Town 4</strong><span>A highway narrowing from four lanes to one</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/wheel/town10.mp4"
+                    data-caption="The unmodified Town 10 map.">
+              <strong>Town 10</strong><span>Downtown, unmodified</span>
+            </button>
+          </div>
+          <div class="gallery-stage">
+            <video muted loop playsinline controls preload="none"></video>
+            <figcaption class="gallery-caption" aria-live="polite"></figcaption>
+          </div>
+        </figure>
 
       <h2 id="citation">Citation</h2>
       <p>If you use OpenGigaflow in your work, please cite it as:</p>
@@ -247,5 +319,6 @@
     <div class="wrap">OpenGigaflow · Valeo, KE:SAI, and NYU · Apache 2.0 License</div>
   </footer>
   <script src="../assets/rollouts.js"></script>
+  <script src="../assets/gallery.js"></script>
 </body>
 </html>

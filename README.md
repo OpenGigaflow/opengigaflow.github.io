@@ -12,6 +12,9 @@ post. Plain HTML and CSS, no build step.
 - `rollouts/agents_50/`, `rollouts/agents_150/`: one interactive replay page per CARLA town (`Town01.html` ...
   `Town10HD.html`). The post loads the first one (Town 1, 50 agents) by itself as the reader scrolls towards
   it, and the others when selected.
+- `videos/scenarios/`, `videos/wheel/`: the clips behind the post's two video galleries, re-encoded to 720p
+  H.264 from the originals on the team's "OpenGigaflow : Eval Videos" Notion page. `assets/gallery.js` switches
+  the player when a box is clicked.
 - `tools/make_rollouts.sh`: regenerates the replay pages.
 
 ## Preview
