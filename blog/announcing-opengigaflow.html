@@ -144,18 +144,18 @@
       <figure class="rollouts" id="rollouts">
         <div class="rollout-controls">
           <div class="segmented" data-group="density" role="group" aria-label="Traffic density">
-            <button type="button" data-value="agents_50" aria-pressed="true">50 agents</button>
-            <button type="button" data-value="agents_150" aria-pressed="false">150 agents</button>
+            <button type="button" data-value="agents_50" aria-pressed="false">50 agents</button>
+            <button type="button" data-value="agents_150" aria-pressed="true">150 agents</button>
           </div>
           <div class="segmented" data-group="town" role="group" aria-label="Town">
-            <button type="button" data-value="Town01" aria-pressed="true">Town 1</button>
+            <button type="button" data-value="Town01" aria-pressed="false">Town 1</button>
             <button type="button" data-value="Town02" aria-pressed="false">Town 2</button>
             <button type="button" data-value="Town03" aria-pressed="false">Town 3</button>
             <button type="button" data-value="Town04" aria-pressed="false">Town 4</button>
             <button type="button" data-value="Town05" aria-pressed="false">Town 5</button>
             <button type="button" data-value="Town06" aria-pressed="false">Town 6</button>
             <button type="button" data-value="Town07" aria-pressed="false">Town 7</button>
-            <button type="button" data-value="Town10HD" aria-pressed="false">Town 10</button>
+            <button type="button" data-value="Town10HD" aria-pressed="true">Town 10</button>
           </div>
         </div>
         <div class="rollout-frame">
@@ -166,8 +166,7 @@
           <iframe title="Interactive policy rollout" hidden></iframe>
         </div>
         <figcaption>
-          Two minutes of self-play in each of the 8 CARLA towns, following one car with its goals and what it
-          observes. Scroll to zoom, right-drag to orbit, press Esc to stop following and click another car. <a class="rollout-open" href="#" target="_blank" rel="noopener">Open full screen</a>
+          Two minutes of self-play in each of the 8 CARLA towns, following a random car and its goals. Scroll to zoom, right-drag to orbit, press Esc to stop following and click another car. <a class="rollout-open" href="#" target="_blank" rel="noopener">Open full screen</a>
         </figcaption>
       </figure>
 

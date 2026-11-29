@@ -4,14 +4,14 @@
   if (!figure) return;
 
   const ROLLOUT_DIR = '../rollouts';
-  const DOWNLOAD_SIZE_LABEL = { agents_50: 'about 14 MB', agents_150: 'about 40 MB' };
+  const DOWNLOAD_SIZE_LABEL = { agents_50: 'about 12 MB', agents_150: 'about 39 MB' };
   const AUTOLOAD_MARGIN = '800px 0px';
 
   const frame = figure.querySelector('iframe');
   const loadButton = figure.querySelector('.rollout-load');
   const sizeLabel = figure.querySelector('.rollout-load-size');
   const openLink = figure.querySelector('.rollout-open');
-  const selection = { density: 'agents_50', town: 'Town01' };
+  const selection = { density: 'agents_150', town: 'Town10HD' };
   let replayRequested = false;
 
   function replayUrl() {

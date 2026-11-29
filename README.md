@@ -39,8 +39,8 @@ towns, one scenario per town, 2 minutes each, with the released seed-1000 model
    follows one car and plays by itself), create its environment and build it as described in its README.
 2. Run `tools/make_rollouts.sh /path/to/OpenGigaflow`.
 
-The pages are about 20 MB per town at 50 agents and 58 MB at 150 agents. Each keeps the observations of one car, the
-one the page follows when it opens (`eval.capture_observations_agents=first`).
+The pages are about 16 MB per town at 50 agents and 51 MB at 150 agents. They store no observations; each page
+follows a random car when it opens.
 
 ## Benchmark table
 
