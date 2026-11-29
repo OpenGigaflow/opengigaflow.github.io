@@ -73,8 +73,51 @@
         to create diverse driving experience.
       </p>
 
-      <figure>
-        <div class="placeholder chart">TODO: TerraZero-style graph of how fast we train</div>
+      <figure class="throughput">
+        <p class="chart-title">Agent steps per second</p>
+        <ol class="bars">
+          <li class="ours" title="OpenGigaflow: 10,500,000 agent steps per second on 8× RTX PRO 6000 Blackwell. Measured by us.">
+            <span class="bar-name">OpenGigaflow<small>8× RTX PRO 6000 Blackwell</small></span>
+            <span class="bar-track"><span class="bar-fill" style="--share: 1.0000"></span></span>
+            <span class="bar-value">10.5M</span>
+          </li>
+          <li title="TerraZero: 2,800,000 agent steps per second on 8× server GPU. Reported on the TerraZero project page.">
+            <span class="bar-name">TerraZero<small>8× server GPU</small></span>
+            <span class="bar-track"><span class="bar-fill" style="--share: 0.2667"></span></span>
+            <span class="bar-value">2.8M</span>
+          </li>
+          <li title="GIGAFLOW: 1,220,000 agent steps per second on 8× A100. From the GIGAFLOW paper: 4.4 billion state transitions per hour.">
+            <span class="bar-name">GIGAFLOW<small>8× A100</small></span>
+            <span class="bar-track"><span class="bar-fill" style="--share: 0.1162"></span></span>
+            <span class="bar-value">1.2M</span>
+          </li>
+          <li title="PufferDrive: 745,000 agent steps per second on 1 server GPU. Measured by the TerraZero authors.">
+            <span class="bar-name">PufferDrive<small>1 server GPU</small></span>
+            <span class="bar-track"><span class="bar-fill" style="--share: 0.0710"></span></span>
+            <span class="bar-value">745K</span>
+          </li>
+          <li title="Waymax: 319,000 agent steps per second on 1 server GPU. Reported by the Waymax authors, via the TerraZero project page.">
+            <span class="bar-name">Waymax<small>1 server GPU</small></span>
+            <span class="bar-track"><span class="bar-fill" style="--share: 0.0304"></span></span>
+            <span class="bar-value">319K</span>
+          </li>
+          <li title="GPUDrive: 22,000 agent steps per second on 1 server GPU. Measured by the TerraZero authors.">
+            <span class="bar-name">GPUDrive<small>1 server GPU</small></span>
+            <span class="bar-track"><span class="bar-fill" style="--share: 0.0021"></span></span>
+            <span class="bar-value">22K</span>
+          </li>
+          <li title="Nocturne: 2,000 agent steps per second on 1 consumer GPU. Reported by the Nocturne authors, via the TerraZero project page.">
+            <span class="bar-name">Nocturne<small>1 consumer GPU</small></span>
+            <span class="bar-track"><span class="bar-fill" style="--share: 0.0002"></span></span>
+            <span class="bar-value">2K</span>
+          </li>
+        </ol>
+        <figcaption>
+          Throughput in agent steps per second; hover a row for its source. The hardware differs between rows
+          and is listed under each name. OpenGigaflow is our own measurement, GIGAFLOW is from
+          <a href="https://arxiv.org/abs/2502.03349">its paper</a>, and the other rows are from the
+          <a href="https://terra-applied.github.io/TerraZero/">TerraZero project page</a>.
+        </figcaption>
       </figure>
 
       <p>
