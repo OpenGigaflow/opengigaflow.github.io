@@ -126,8 +126,8 @@
         Scaling to a trillion training steps on the KE:SAI cluster, our agents learn generalizable
         driving skills that transfer across benchmarks and set a near-SOTA score across every benchmark
         before any benchmark-specific fine-tuning. To get a sense of the agent robustness, the below
-        scenario can be run for <span class="todo">X</span> simulated years between collisions, or
-        equivalently <span class="todo">X</span> million kilometers. You can explore a random sample of
+        scenario can be run for about 3 simulated years between infractions (a collision or leaving the
+        road), or equivalently about 680,000 kilometers. You can explore a random sample of
         our policy rollouts (random! No cherry-picking!).
       </p>
 
@@ -162,7 +162,7 @@
       </figure>
 
       <p>
-        Now, while going millions of kilometers between collisions is exciting, these are self-play
+        Now, while going hundreds of thousands of kilometers between infractions is exciting, these are self-play
         results, of agents playing against agents they are trained with, so they don’t reflect
         generalization. On standard benchmarks for evaluating driving policies, our agents are also
         zero-shot state-of-the-art.
