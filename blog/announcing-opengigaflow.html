@@ -221,12 +221,14 @@
         To really see the policy capabilities beyond numbers, we construct some challenging rare
         tail-like scenarios. The policy can also sit behind a steering wheel: there it drives a 3D
         rendering of the towns, with its steering shown on a physical wheel, navigating a series of
-        highly chaotic scenes created in CARLA towns.
+        highly chaotic scenes created in CARLA towns. The last tab shows it driving real-world scenarios
+        from nuPlan.
       </p>
         <figure class="gallery">
           <div class="segmented gallery-sets" role="group" aria-label="Video type">
             <button type="button" data-set="scenarios" aria-pressed="true">Scenario tests</button>
             <button type="button" data-set="wheel" aria-pressed="false">Steering wheel</button>
+            <button type="button" data-set="nuplan" aria-pressed="false">nuPlan</button>
           </div>
           <div class="gallery-rail" data-set="scenarios" role="group" aria-label="Scenario">
             <button type="button" aria-pressed="true" data-src="../videos/scenarios/stale_highway_bottleneck_town04.mp4?v=2"
@@ -262,6 +264,32 @@
             <button type="button" aria-pressed="false" data-src="../videos/wheel/town10.mp4"
                     data-caption="Downtown Town 10 with its traffic lights disabled.">
               <strong>Town 10</strong><span>Downtown, traffic lights disabled</span>
+            </button>
+          </div>
+          <div class="gallery-rail" data-set="nuplan" role="group" aria-label="nuPlan scenario" hidden>
+            <button type="button" aria-pressed="true" data-src="../videos/nuplan/dense_traffic.mp4"
+                    data-caption="Stop-and-go traffic beside a row of parked cars, then through an intersection. The white car is our policy; the scenario is extended to 60 seconds for viewing.">
+              <strong>Dense traffic</strong><span>Stop-and-go beside parked cars</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/nuplan/red_light_queue.mp4"
+                    data-caption="Creeping forward in a multi-lane queue at a red light.">
+              <strong>Red-light queue</strong><span>A multi-lane queue at a signal</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/nuplan/crowded_intersection.mp4"
+                    data-caption="Waiting at a signal while a crowd of road users crosses in front.">
+              <strong>Crowded intersection</strong><span>Many road users crossing</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/nuplan/turn_and_light.mp4"
+                    data-caption="A turn onto a main road, then a stop behind another car at a red light.">
+              <strong>Turn, then a red light</strong><span>Stops behind a lead car</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/nuplan/winding_road.mp4"
+                    data-caption="A winding road through a junction with pedestrians nearby.">
+              <strong>Winding road</strong><span>Curves through a junction</span>
+            </button>
+            <button type="button" aria-pressed="false" data-src="../videos/nuplan/intersection_straight.mp4"
+                    data-caption="Stopping for a red light, then driving on at speed.">
+              <strong>Signal, then open road</strong><span>Stops, then drives on</span>
             </button>
           </div>
           <div class="gallery-stage">
