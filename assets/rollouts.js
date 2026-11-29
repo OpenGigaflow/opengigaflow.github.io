@@ -6,6 +6,8 @@
   const ROLLOUT_DIR = '../rollouts';
   const DOWNLOAD_SIZE_LABEL = { agents_50: 'about 12 MB', agents_150: 'about 38 MB' };
   const AUTOLOAD_MARGIN = '800px 0px';
+  const READY_POLL_MILLISECONDS = 200;
+  const READY_POLL_MAX_ATTEMPTS = 900;
 
   const frame = figure.querySelector('iframe');
   const loadButton = figure.querySelector('.rollout-load');
@@ -13,6 +15,7 @@
   const openLink = figure.querySelector('.rollout-open');
   const selection = { density: 'agents_50', town: 'Town01' };
   let replayRequested = false;
+  let readyPollTimer = null;
 
   function replayUrl() {
     return `${ROLLOUT_DIR}/${selection.density}/${selection.town}.html`;
@@ -35,6 +38,22 @@
       showSelection();
     });
   });
+
+  // The replay page opens paused; it is same-origin, so press its play control once it has decoded.
+  function playWhenDecoded() {
+    clearInterval(readyPollTimer);
+    let attemptCount = 0;
+    readyPollTimer = setInterval(() => {
+      attemptCount += 1;
+      const replayWindow = frame.contentWindow;
+      const overlay = frame.contentDocument && frame.contentDocument.getElementById('loading-overlay');
+      const decoded = overlay && overlay.style.display === 'none' && typeof replayWindow.toggle === 'function';
+      if (!decoded && attemptCount < READY_POLL_MAX_ATTEMPTS) return;
+      clearInterval(readyPollTimer);
+      if (decoded) replayWindow.toggle();
+    }, READY_POLL_MILLISECONDS);
+  }
+  frame.addEventListener('load', playWhenDecoded);
 
   function startReplay() {
     if (replayRequested) return;
