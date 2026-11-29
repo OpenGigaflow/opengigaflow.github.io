@@ -219,10 +219,16 @@
 
       <p>
         To really see the policy capabilities beyond numbers, we construct some challenging rare
-        tail-like scenarios.
+        tail-like scenarios. The policy can also sit behind a steering wheel: there it drives a 3D
+        rendering of the towns, with its steering shown on a physical wheel, navigating a series of
+        highly chaotic scenes created in CARLA towns.
       </p>
         <figure class="gallery">
-          <div class="gallery-rail" role="group" aria-label="Scenario">
+          <div class="segmented gallery-sets" role="group" aria-label="Video type">
+            <button type="button" data-set="scenarios" aria-pressed="true">Scenario tests</button>
+            <button type="button" data-set="wheel" aria-pressed="false">Steering wheel</button>
+          </div>
+          <div class="gallery-rail" data-set="scenarios" role="group" aria-label="Scenario">
             <button type="button" aria-pressed="true" data-src="../videos/scenarios/stale_highway_bottleneck_town04.mp4?v=2"
                     data-caption="Part of the highway is closed. Every car in the scene is driven by the same policy.">
               <strong>Highway bottleneck</strong><span>Part of the highway is closed</span>
@@ -244,19 +250,7 @@
               <strong>Leaving a parking spot</strong><span>Reverses out of a parallel spot</span>
             </button>
           </div>
-          <div class="gallery-stage">
-            <video muted loop playsinline controls preload="none"></video>
-            <figcaption class="gallery-caption" aria-live="polite"></figcaption>
-          </div>
-        </figure>
-
-      <p>
-        The policy can also sit behind a steering wheel. Here it drives a 3D rendering of the towns,
-        with its steering shown on a physical wheel.
-        Here it navigates a series of highly chaotic scenes created in CARLA towns.
-      </p>
-        <figure class="gallery">
-          <div class="gallery-rail" role="group" aria-label="Town">
+          <div class="gallery-rail" data-set="wheel" role="group" aria-label="Town" hidden>
             <button type="button" aria-pressed="true" data-src="../videos/wheel/town01.mp4"
                     data-caption="A modified Town 1 with cars parked along one side, so the policy has to use the oncoming lane.">
               <strong>Town 1</strong><span>Parked cars force it into the oncoming lane</span>

@@ -168,7 +168,9 @@ figure { margin: 2rem 0; }
   width: min(var(--wide-width), 100vw - 2rem); margin-left: 50%; transform: translateX(-50%);
   display: grid; grid-template-columns: 17rem 1fr; gap: 1rem; align-items: start;
 }
+.gallery-sets { grid-column: 1 / -1; justify-self: start; }
 .gallery-rail { display: grid; gap: 0.4rem; }
+.gallery-rail[hidden] { display: none; }
 .gallery-rail button {
   display: block; width: 100%; text-align: left; cursor: pointer; font: inherit; color: var(--text);
   padding: 0.5rem 0.7rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.5rem;
@@ -185,6 +187,7 @@ figure { margin: 2rem 0; }
 .gallery-caption { text-align: left; }
 @media (max-width: 52rem) {
   .gallery { grid-template-columns: 1fr; }
+  .gallery-sets { order: -2; }
   .gallery-stage { position: static; order: -1; }
   .gallery-rail { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
 }
