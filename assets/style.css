@@ -189,7 +189,6 @@ figure { margin: 2rem 0; }
   border: 1px solid var(--border); border-radius: 0.75rem;
 }
 .gallery-caption { text-align: left; }
-.prose h3 { font-family: var(--font-serif); font-weight: 600; font-size: 1.25rem; margin: 2rem 0 0.75rem; }
 @media (max-width: 52rem) {
   .gallery { grid-template-columns: 1fr; }
   .gallery-stage { position: static; order: -1; }
