@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Announcing OpenGigaflow</title>
   <meta name="description" content="An open-source training framework and corresponding set of agents that are near-SOTA on planning benchmarks.">
-  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <link rel="stylesheet" href="../assets/style.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -231,70 +231,55 @@
             <button type="button" data-set="nuplan" aria-pressed="false">nuPlan</button>
           </div>
           <div class="gallery-rail" data-set="scenarios" role="group" aria-label="Scenario">
-            <button type="button" aria-pressed="true" data-src="../videos/scenarios/stale_highway_bottleneck_town04.mp4?v=2"
-                    data-caption="Part of the highway is closed. Every car in the scene is driven by the same policy.">
+            <button type="button" aria-pressed="true" data-src="../videos/scenarios/stale_highway_bottleneck_town04.mp4?v=2">
               <strong>Highway bottleneck</strong><span>Part of the highway is closed</span>
             </button>
-            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ped_dart_town01.mp4?v=3"
-                    data-caption="A pedestrian suddenly steps into the road in front of the car.">
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ped_dart_town01.mp4?v=3">
               <strong>Pedestrian darts out</strong><span>A pedestrian steps into the road</span>
             </button>
-            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ebrake_cutin_town06.mp4?v=2"
-                    data-caption="A scripted car cuts in front and immediately brakes hard. The other cars follow fixed scripts here, since a brake test needs a car that misbehaves on purpose.">
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ebrake_cutin_town06.mp4?v=2">
               <strong>Cut-in and brake</strong><span>A car cuts in, then brakes hard</span>
             </button>
-            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ebrake_lead_tight_town06.mp4?v=2"
-                    data-caption="The scripted lead car slams its brakes at close range.">
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ebrake_lead_tight_town06.mp4?v=2">
               <strong>Lead car slams brakes</strong><span>Close following, sudden stop</span>
             </button>
-            <button type="button" aria-pressed="false" data-src="../videos/scenarios/reverse_unpark_traffic_town01.mp4"
-                    data-caption="Boxed in at the kerb while a line of scripted cars passes. The car backs up, waits for the traffic to clear, then pulls out.">
+            <button type="button" aria-pressed="false" data-src="../videos/scenarios/reverse_unpark_traffic_town01.mp4">
               <strong>Leaving a parking spot</strong><span>Waits for passing traffic to clear</span>
             </button>
           </div>
           <div class="gallery-rail" data-set="wheel" role="group" aria-label="Town" hidden>
-            <button type="button" aria-pressed="true" data-src="../videos/wheel/town01.mp4"
-                    data-caption="A modified Town 1 with cars parked along one side, so the policy has to use the oncoming lane.">
+            <button type="button" aria-pressed="true" data-src="../videos/wheel/town01.mp4">
               <strong>Town 1</strong><span>Parked cars force it into the oncoming lane</span>
             </button>
-            <button type="button" aria-pressed="false" data-src="../videos/wheel/town04.mp4"
-                    data-caption="A modified Town 4 where roadworks narrow the highway from four lanes to one.">
+            <button type="button" aria-pressed="false" data-src="../videos/wheel/town04.mp4">
               <strong>Town 4</strong><span>A highway narrowing from four lanes to one</span>
             </button>
-            <button type="button" aria-pressed="false" data-src="../videos/wheel/town10.mp4"
-                    data-caption="Downtown Town 10 with its traffic lights disabled.">
+            <button type="button" aria-pressed="false" data-src="../videos/wheel/town10.mp4">
               <strong>Town 10</strong><span>Downtown, traffic lights disabled</span>
             </button>
           </div>
           <div class="gallery-rail" data-set="nuplan" role="group" aria-label="nuPlan scenario" hidden>
-            <button type="button" aria-pressed="true" data-src="../videos/nuplan/red_light_queue.mp4"
-                    data-caption="A multi-lane turn in heavy traffic. The white car is our policy; the scenario is extended to 60 seconds for viewing.">
+            <button type="button" aria-pressed="true" data-src="../videos/nuplan/red_light_queue.mp4">
               <strong>Multi-lane turn</strong><span>Turning in heavy traffic</span>
             </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/crowded_intersection.mp4"
-                    data-caption="Waiting at a signal while a crowd of road users crosses in front.">
+            <button type="button" aria-pressed="false" data-src="../videos/nuplan/crowded_intersection.mp4">
               <strong>Crowded intersection</strong><span>Many road users crossing</span>
             </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/signal_crossing.mp4"
-                    data-caption="Waiting at a red light, then crossing a busy intersection once it turns green. A 15-second Val14 benchmark scenario at real-time speed.">
+            <button type="button" aria-pressed="false" data-src="../videos/nuplan/signal_crossing.mp4">
               <strong>Signalised crossing</strong><span>Waits for green, then crosses</span>
             </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/pickup_dropoff.mp4"
-                    data-caption="Driving through a pickup and drop-off area with pedestrians beside the road. A 15-second Val14 benchmark scenario at real-time speed.">
+            <button type="button" aria-pressed="false" data-src="../videos/nuplan/pickup_dropoff.mp4">
               <strong>Pickup and drop-off area</strong><span>Pedestrians beside the road</span>
             </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/pickup_dropoff_traffic.mp4"
-                    data-caption="A lane change in dense multi-lane traffic on the way into an intersection. A 15-second Val14 benchmark scenario at real-time speed.">
+            <button type="button" aria-pressed="false" data-src="../videos/nuplan/pickup_dropoff_traffic.mp4">
               <strong>Lane change in dense traffic</strong><span>Dense multi-lane traffic</span>
             </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/queue_at_light.mp4"
-                    data-caption="Joining the back of a multi-lane queue at a red light, surrounded by other vehicles. A 15-second Val14 benchmark scenario at real-time speed.">
+            <button type="button" aria-pressed="false" data-src="../videos/nuplan/queue_at_light.mp4">
               <strong>Queue at a red light</strong><span>Surrounded by other vehicles</span>
             </button>
           </div>
           <div class="gallery-stage">
             <video muted loop playsinline controls preload="none"></video>
-            <figcaption class="gallery-caption" aria-live="polite"></figcaption>
           </div>
         </figure>
 
@@ -330,6 +315,6 @@
     <div class="wrap">OpenGigaflow · Valeo, KE:SAI, and NYU · Apache 2.0 License</div>
   </footer>
   <script src="../assets/rollouts.js?v=3"></script>
-  <script src="../assets/gallery.js?v=3"></script>
+  <script src="../assets/gallery.js?v=4"></script>
 </body>
 </html>

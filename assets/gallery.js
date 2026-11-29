@@ -4,7 +4,6 @@
 
   document.querySelectorAll('.gallery').forEach((gallery) => {
     const video = gallery.querySelector('video');
-    const caption = gallery.querySelector('.gallery-caption');
     const rails = Array.from(gallery.querySelectorAll('.gallery-rail'));
     const setButtons = Array.from(gallery.querySelectorAll('.gallery-sets button'));
     const selectedBox = new Map(rails.map((rail) => [
@@ -18,7 +17,6 @@
       activeRail.querySelectorAll('button').forEach((other) => {
         other.setAttribute('aria-pressed', String(other === box));
       });
-      caption.textContent = box.dataset.caption;
       if (!started) return;
       video.src = box.dataset.src;
       video.play().catch(() => {});
