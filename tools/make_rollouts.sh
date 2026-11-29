@@ -10,6 +10,8 @@ SITE=$(cd "$(dirname "$0")/.." && pwd)
 MODEL=${MODEL:-weights/opengigaflow_v_1_0_0_seed_1000}
 EPISODE_STEPS=${EPISODE_STEPS:-1800}   # 2 minutes at the evaluation's 15 Hz
 WORKERS=${WORKERS:-8}
+OUT=${OUT:-$SITE/rollouts}      # where the pages go
+EXTRA_ARGS=${EXTRA_ARGS:-}       # extra evaluation overrides, e.g. eval.goal_speed=30
 
 # a copy of the checkpoint, so the evaluation output does not land in the tracked weights folder
 RUN=$(mktemp -d)/run
@@ -22,14 +24,14 @@ render_set() {   # $1 agents per town, $2 agent capacity per worker
         load_model_path="$RUN/final_model.pt" train.device=cpu vec.num_envs="$WORKERS" \
         eval.num_scenarios=8 env.scenario_length="$EPISODE_STEPS" env.max_agents_per_env="$agent_count" \
         eval.num_agents="$worker_capacity" eval.render_scenarios=true \
-        eval.output_subdir="$out_name")
-    mkdir -p "$SITE/rollouts/agents_$agent_count"
+        eval.output_subdir="$out_name" $EXTRA_ARGS)
+    mkdir -p "$OUT/agents_$agent_count"
     for page in "$RUN/eval/selfplay_fast/$out_name/rendered_replays"/opendrive__*.html; do
         town=$(basename "$page" | sed -E 's/opendrive__(Town[0-9A-Z]+)__.*/\1/')
-        cp "$page" "$SITE/rollouts/agents_$agent_count/$town.html"
+        cp "$page" "$OUT/agents_$agent_count/$town.html"
     done
 }
 
 render_set 50 64
 render_set 150 160
-ls -la "$SITE"/rollouts/*
+ls -la "$OUT"/*
