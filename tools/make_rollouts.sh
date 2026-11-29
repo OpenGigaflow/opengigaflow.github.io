@@ -1,7 +1,7 @@
 #!/bin/bash
 # Regenerates the interactive town replays under rollouts/ from an OpenGigaflow checkout.
 #   tools/make_rollouts.sh /path/to/OpenGigaflow
-# The checkout must be on the ev/replay-fit-map-view branch (replay pages that open with the whole map in view),
+# The checkout must be on the 3d-box-renderer branch (replay pages that open in the 3D box view following one car),
 # with its simulator built (python setup.py build_ext --inplace --force) and its .venv in place.
 # Runs on a CPU: about 2 minutes for the 50-agent set and 6 for the 150-agent set on a laptop.
 set -eu
@@ -21,7 +21,7 @@ render_set() {   # $1 agents per town, $2 agent capacity per worker
     (cd "$REPO" && PYTHONPATH=. .venv/bin/python -m opengigaflow.rl eval selfplay_fast \
         load_model_path="$RUN/final_model.pt" train.device=cpu vec.num_envs="$WORKERS" \
         eval.num_scenarios=8 env.scenario_length="$EPISODE_STEPS" env.max_agents_per_env="$agent_count" \
-        eval.num_agents="$worker_capacity" eval.render_scenarios=true eval.capture_observations=false \
+        eval.num_agents="$worker_capacity" eval.render_scenarios=true eval.capture_observations=true eval.capture_observations_agents=first \
         eval.output_subdir="$out_name")
     mkdir -p "$SITE/rollouts/agents_$agent_count"
     for page in "$RUN/eval/selfplay_fast/$out_name/rendered_replays"/opendrive__*.html; do

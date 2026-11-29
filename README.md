@@ -8,7 +8,8 @@ post. Plain HTML and CSS, no build step.
 - `index.html`: landing page.
 - `blog/announcing-opengigaflow.html`: the announcement post (draft). Unfinished pieces are marked with
   `class="todo"` and `class="placeholder"`.
-- `assets/style.css`, `assets/rollouts.js`: shared styles and the town replay switcher.
+- `assets/style.css`, `assets/rollouts.js`: shared styles and the town replay switcher. The replay pages start
+  playing by themselves.
 - `rollouts/agents_50/`, `rollouts/agents_150/`: one interactive replay page per CARLA town (`Town01.html` ...
   `Town10HD.html`). The post loads the first one (Town 1, 50 agents) by itself as the reader scrolls towards
   it, and the others when selected.
@@ -35,11 +36,12 @@ The replay pages are the simulator's own evaluation replays: the `selfplay_fast`
 towns, one scenario per town, 2 minutes each, with the released seed-1000 model
 (`weights/opengigaflow_v_1_0_0_seed_1000`).
 
-1. Check out the `ev/replay-fit-map-view` branch of the simulator repository (it makes replay pages open with the
-   whole map in view), create its environment and build it as described in its README.
+1. Check out the `3d-box-renderer` branch of the simulator repository (its replay pages open in a 3D box view that
+   follows one car and plays by itself), create its environment and build it as described in its README.
 2. Run `tools/make_rollouts.sh /path/to/OpenGigaflow`.
 
-The pages are about 16 MB per town at 50 agents and 50 MB at 150 agents.
+The pages are about 20 MB per town at 50 agents and 58 MB at 150 agents. Each keeps the observations of one car, the
+one the page follows when it opens (`eval.capture_observations_agents=first`).
 
 ## Benchmark table
 
