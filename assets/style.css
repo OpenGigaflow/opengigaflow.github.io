@@ -263,5 +263,6 @@ td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-num
 .results { width: min(var(--wide-width), 100vw - 2rem); margin-left: 50%; transform: translateX(-50%); }
 .results th { white-space: normal; vertical-align: bottom; }
 .results td:nth-child(-n+4), .results th:nth-child(-n+4) { text-align: left; }
-.results tr.ours td { font-weight: 700; background: var(--surface); }
+.results tr.ours td { background: var(--surface); }
+.results tr.ours td:first-child { font-weight: 700; }
 .table-note { color: var(--muted); font-size: 0.88rem; }
