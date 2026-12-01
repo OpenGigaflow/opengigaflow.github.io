@@ -46,6 +46,8 @@ body {
   line-height: 1.65;
 }
 
+p { text-wrap: pretty; }
+
 a { color: var(--accent); text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 2px; }
 
