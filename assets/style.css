@@ -189,7 +189,7 @@ td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-num
 .segmented button:hover { color: var(--text); }
 .segmented button[aria-pressed="true"] { background: var(--accent); color: var(--accent-contrast); font-weight: 600; }
 .rollout-frame {
-  position: relative; aspect-ratio: 16 / 10; min-height: 22rem;
+  position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 22rem;
   border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; background: var(--surface);
 }
 .rollout-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -206,6 +206,7 @@ td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-num
 
 /* Benchmark table: wider than the text column, our row emphasised */
 .results { width: min(var(--wide-width), 100vw - 2rem); margin-left: 50%; transform: translateX(-50%); }
+.table-scroll { overflow-x: auto; }
 .results th { white-space: normal; vertical-align: bottom; }
 .results td:nth-child(-n+4), .results th:nth-child(-n+4) { text-align: left; }
 .results tr.ours td { background: var(--surface); }
