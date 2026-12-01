@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Announcing OpenGigaflow</title>
   <meta name="description" content="An open-source training framework and corresponding set of agents that are near-SOTA on planning benchmarks.">
-  <link rel="stylesheet" href="../assets/style.css?v=5">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
 </head>
 <body>
   <header class="site-header">
@@ -220,78 +220,56 @@
 
       <p>
         To really see the policy capabilities beyond numbers, we construct some challenging rare
-        tail-like scenarios. The policy can also sit behind a steering wheel: there it drives a 3D
-        rendering of the towns, with its steering shown on a physical wheel, navigating a series of
-        highly chaotic scenes created in CARLA towns. The last tab shows it driving real-world scenarios
-        from nuPlan.
+        tail-like scenarios.
       </p>
-        <figure class="gallery">
-          <div class="segmented gallery-sets" role="group" aria-label="Video type">
-            <button type="button" data-set="scenarios" aria-pressed="true">Scenario tests</button>
-            <button type="button" data-set="wheel" aria-pressed="false">Steering wheel</button>
-            <button type="button" data-set="nuplan" aria-pressed="false">nuPlan</button>
-          </div>
-          <div class="gallery-rail" data-set="scenarios" role="group" aria-label="Scenario">
-            <button type="button" aria-pressed="true" data-src="../videos/scenarios/stale_highway_bottleneck_town04.mp4?v=2">
-              <strong>Highway bottleneck</strong><span>Part of the highway is closed</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ped_dart_town01.mp4?v=3">
-              <strong>Pedestrian darts out</strong><span>A pedestrian steps into the road</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ebrake_cutin_town06.mp4?v=2">
-              <strong>Cut-in and brake</strong><span>A car cuts in, then brakes hard</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/scenarios/ebrake_lead_tight_town06.mp4?v=2">
-              <strong>Lead car slams brakes</strong><span>Close following, sudden stop</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/scenarios/reverse_unpark_traffic_town01.mp4">
-              <strong>Leaving a parking spot</strong><span>Waits for passing traffic to clear</span>
-            </button>
-          </div>
-          <div class="gallery-rail" data-set="wheel" role="group" aria-label="Town" hidden>
-            <button type="button" aria-pressed="true" data-src="../videos/wheel/town01.mp4">
-              <strong>Town 1</strong><span>Parked cars force it into the oncoming lane</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/wheel/town04.mp4">
-              <strong>Town 4</strong><span>A highway narrowing from four lanes to one</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/wheel/town10.mp4">
-              <strong>Town 10</strong><span>Downtown, traffic lights disabled</span>
-            </button>
-          </div>
-          <div class="gallery-rail" data-set="nuplan" role="group" aria-label="nuPlan scenario" hidden>
-            <button type="button" aria-pressed="true" data-src="../videos/nuplan/red_light_queue.mp4">
-              <strong>Multi-lane turn</strong><span>Turning in heavy traffic</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/crowded_intersection.mp4">
-              <strong>Crowded intersection</strong><span>Many road users crossing</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/signal_crossing.mp4">
-              <strong>Signalised crossing</strong><span>Waits for green, then crosses</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/pickup_dropoff.mp4">
-              <strong>Pickup and drop-off area</strong><span>Pedestrians beside the road</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/pickup_dropoff_traffic.mp4">
-              <strong>Lane change in dense traffic</strong><span>Dense multi-lane traffic</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/queue_at_light.mp4">
-              <strong>Queue at a red light</strong><span>Surrounded by other vehicles</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/intersection_brake.mp4">
-              <strong>Hard brake in an intersection</strong><span>Yields to crossing traffic</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/right_turn_yield.mp4">
-              <strong>Right turn into traffic</strong><span>Brakes for a crossing car</span>
-            </button>
-            <button type="button" aria-pressed="false" data-src="../videos/nuplan/pedestrian_stop.mp4">
-              <strong>Stops for a pedestrian</strong><span>Brakes hard after a turn</span>
-            </button>
-          </div>
-          <div class="gallery-stage">
-            <video muted loop playsinline controls preload="none"></video>
-          </div>
-        </figure>
+      <figure class="gallery">
+        <div class="segmented gallery-rail" role="group" aria-label="Scenario">
+          <button type="button" aria-pressed="true" data-src="../videos/scenarios/stale_highway_bottleneck_town04.mp4?v=2" title="Part of the highway is closed">Highway bottleneck</button>
+          <button type="button" aria-pressed="false" data-src="../videos/scenarios/ped_dart_town01.mp4?v=3" title="A pedestrian steps into the road">Pedestrian darts out</button>
+          <button type="button" aria-pressed="false" data-src="../videos/scenarios/ebrake_cutin_town06.mp4?v=2" title="A car cuts in, then brakes hard">Cut-in and brake</button>
+          <button type="button" aria-pressed="false" data-src="../videos/scenarios/ebrake_lead_tight_town06.mp4?v=2" title="Close following, sudden stop">Lead car slams brakes</button>
+          <button type="button" aria-pressed="false" data-src="../videos/scenarios/reverse_unpark_traffic_town01.mp4" title="Waits for passing traffic to clear">Leaving a parking spot</button>
+        </div>
+        <div class="gallery-stage">
+          <video muted loop playsinline controls preload="none"></video>
+        </div>
+      </figure>
+
+      <p>
+        The policy can also sit behind a steering wheel: there it drives a 3D rendering of the towns,
+        with its steering shown on a physical wheel, navigating a series of highly chaotic scenes
+        created in CARLA towns.
+      </p>
+      <figure class="gallery">
+        <div class="segmented gallery-rail" role="group" aria-label="Town">
+          <button type="button" aria-pressed="true" data-src="../videos/wheel/town01.mp4" title="Parked cars force it into the oncoming lane">Town 1</button>
+          <button type="button" aria-pressed="false" data-src="../videos/wheel/town04.mp4" title="A highway narrowing from four lanes to one">Town 4</button>
+          <button type="button" aria-pressed="false" data-src="../videos/wheel/town10.mp4" title="Downtown, traffic lights disabled">Town 10</button>
+        </div>
+        <div class="gallery-stage">
+          <video muted loop playsinline controls preload="none"></video>
+        </div>
+      </figure>
+
+      <p>
+        Finally, here it is driving real-world scenarios from nuPlan.
+      </p>
+      <figure class="gallery">
+        <div class="segmented gallery-rail" role="group" aria-label="nuPlan scenario">
+          <button type="button" aria-pressed="true" data-src="../videos/nuplan/red_light_queue.mp4" title="Turning in heavy traffic">Multi-lane turn</button>
+          <button type="button" aria-pressed="false" data-src="../videos/nuplan/crowded_intersection.mp4" title="Many road users crossing">Crowded intersection</button>
+          <button type="button" aria-pressed="false" data-src="../videos/nuplan/signal_crossing.mp4" title="Waits for green, then crosses">Signalised crossing</button>
+          <button type="button" aria-pressed="false" data-src="../videos/nuplan/pickup_dropoff.mp4" title="Pedestrians beside the road">Pickup and drop-off area</button>
+          <button type="button" aria-pressed="false" data-src="../videos/nuplan/pickup_dropoff_traffic.mp4" title="Dense multi-lane traffic">Lane change in dense traffic</button>
+          <button type="button" aria-pressed="false" data-src="../videos/nuplan/queue_at_light.mp4" title="Surrounded by other vehicles">Queue at a red light</button>
+          <button type="button" aria-pressed="false" data-src="../videos/nuplan/intersection_brake.mp4" title="Yields to crossing traffic">Hard brake in an intersection</button>
+          <button type="button" aria-pressed="false" data-src="../videos/nuplan/right_turn_yield.mp4" title="Brakes for a crossing car">Right turn into traffic</button>
+          <button type="button" aria-pressed="false" data-src="../videos/nuplan/pedestrian_stop.mp4" title="Brakes hard after a turn">Stops for a pedestrian</button>
+        </div>
+        <div class="gallery-stage">
+          <video muted loop playsinline controls preload="none"></video>
+        </div>
+      </figure>
 
       <p>
         What does all this enable? While our agents are certainly not superhuman and have occasional
@@ -331,6 +309,6 @@
     <div class="wrap">OpenGigaflow · <a href="https://www.valeo.com/">Valeo</a>, <a href="https://kesai.eu/">KE:SAI</a>, and <a href="https://emerge-lab.github.io/">NYU</a> · Apache 2.0 License</div>
   </footer>
   <script src="../assets/rollouts.js?v=4"></script>
-  <script src="../assets/gallery.js?v=4"></script>
+  <script src="../assets/gallery.js?v=5"></script>
 </body>
 </html>
