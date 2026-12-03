@@ -236,6 +236,18 @@ td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-num
 }
 .rollout-load-size { color: var(--muted); font-size: 0.88rem; }
 
+.legend {
+  list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 0.3rem 1.1rem; color: var(--muted); font-size: 0.88rem;
+}
+.legend li { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
+.swatch { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 2px; }
+.swatch-followed { background: #f4f4f4; border: 1px solid var(--border); }
+.swatch-car { background: #f57c0a; }
+.swatch-goal { background: transparent; border: 2px solid #38bdf8; border-radius: 50%; }
+.swatch-light { width: 1.5rem; height: 0.3rem; background: linear-gradient(90deg, #ef4444 0 33%, #facc15 33% 66%, #22c55e 66%); }
+.swatch-edge { width: 1.5rem; height: 0.2rem; background: #f2c230; }
+
 /* Benchmark table: wider than the text column, our row emphasised */
 .results { width: min(var(--wide-width), 100vw - 2rem); margin-left: 50%; transform: translateX(-50%); }
 .results th { white-space: normal; vertical-align: bottom; }

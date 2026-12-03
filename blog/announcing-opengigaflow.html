@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Announcing OpenGigaflow</title>
   <meta name="description" content="An open-source training framework and corresponding set of agents that are near-SOTA on planning benchmarks.">
-  <link rel="stylesheet" href="../assets/style.css?v=8">
+  <link rel="stylesheet" href="../assets/style.css?v=9">
 </head>
 <body>
   <header class="site-header">
@@ -75,7 +75,7 @@
       <p>
         OpenGigaflow uses efficient C code and custom Triton and CUDA GPU kernels to simulate and train on
         millions of steps of agent experience per second to create diverse driving experience.
-        Comparing to other post-perceptual simulators, it appears to be the fastest open-source
+        Comparing to other behavioral simulators, it appears to be the fastest open-source
         simulator and matches or exceeds the performance of closed-source simulators.
       </p>
 
@@ -134,12 +134,12 @@
       </figure>
 
       <p>
-        Scaling to a trillion training steps on the KE:SAI cluster, our agents learn generalizable
+        Scaling to a trillion training steps on KE:SAI’s RTX PRO 6000 compute cluster, our agents learn generalizable
         driving skills that transfer across benchmarks and set a near-SOTA score across every benchmark
         before any benchmark-specific fine-tuning. To get a sense of the agent robustness, the below
         scenario can be run for about 3 simulated years between infractions (a collision or leaving the
-        road), or equivalently about 680,000 kilometers. You can explore a random sample of
-        our policy rollouts (random! No cherry-picking!).
+        road), or equivalently about 680,000 kilometers. The interactive replays below show
+        randomly sampled rollouts of our policy, without any cherry-picking.
         This is running in self-play mode, so every car is an instance of the same policy.
         Note the chaos of the scene. This is the training environment that leads to our agents developing
         skills to navigate complex scenarios.
@@ -169,17 +169,24 @@
           </button>
           <iframe title="Interactive policy rollout" hidden></iframe>
         </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch swatch-followed"></span>Followed car</li>
+          <li><span class="swatch swatch-car"></span>Other cars</li>
+          <li><span class="swatch swatch-goal"></span>The followed car’s next goals</li>
+          <li><span class="swatch swatch-light"></span>Stop lines, colored by their traffic light</li>
+          <li><span class="swatch swatch-edge"></span>Road edges</li>
+        </ul>
         <figcaption>
           Two minutes of self-play in each of the 8 CARLA towns, following a random car and its goals. Scroll to zoom, right-drag to orbit, press Esc to stop following and click another car. <a class="rollout-open" href="#" target="_blank" rel="noopener">Open full screen</a>
         </figcaption>
       </figure>
 
       <p>
-        Now, while going hundreds of thousands of kilometers between infractions is exciting, the above videos are
+        While going hundreds of thousands of kilometers between infractions is exciting, the above videos are
         self-play results, of agents playing against agents they were trained with on in-distribution maps, so they don’t reflect
-        generalization. However, these agents generalize: on standard benchmarks for evaluating driving
-        policies, our agents are also zero-shot near the state-of-the-art as compared to policies
-        specifically trained for these benchmarks.
+        generalization to unseen agent behaviors. To demonstrate the generalization capabilities of our
+        agents, we evaluate them zero-shot on standard benchmarks, where they perform near the
+        state-of-the-art policies specifically trained for these benchmarks.
       </p>
 
       <div class="table-scroll results">
@@ -219,7 +226,7 @@
       </p>
 
       <p>
-        To really see the policy capabilities beyond numbers, we construct some challenging rare
+        To demonstrate the capabilities of our policy beyond numbers, we construct some challenging rare
         tail-like scenarios.
       </p>
       <figure class="gallery">
@@ -251,7 +258,7 @@
       </figure>
 
       <p>
-        Finally, here it is driving real-world scenarios from nuPlan.
+        Finally, we show our policy driving in real-world scenarios from nuPlan:
       </p>
       <figure class="gallery">
         <div class="segmented gallery-rail" role="group" aria-label="nuPlan scenario">
@@ -273,10 +280,11 @@
       <p>
         What does all this enable? While our agents are not yet superhuman and have occasional
         odd behaviors, for the first time we have a single open-source neural network that represents
-        a high base level of driving capability. Our hope is that these agents form a foundation for
+        a high base level of driving capability. We believe that our agents will form a foundation for
         the next generation of motion planners. You can rapidly fine-tune them to solve new benchmarks. You can mix them
-        with human data to create behavioral agents. Or you can use them as a capable teacher for an
-        end-to-end driving policy.
+        with human data to create behavioral agents
+        (<a href="https://arxiv.org/abs/2403.19648">Cornelisse and Vinitsky, 2024</a>). Or you can use them as a capable teacher for an
+        end-to-end driving policy (<a href="https://arxiv.org/abs/2611.37909">Dauner et al., 2026</a>).
       </p>
 
       <p>
