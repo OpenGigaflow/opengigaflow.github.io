@@ -31,9 +31,9 @@
 
     <article class="narrow prose">
       <p class="tldr">
-        <strong>TLDR:</strong> We have built an open-source training framework and corresponding set of
-        agents that are zero-shot near-SOTA across planning benchmarks. Our agents are trained entirely on
-        synthetic data by driving around in self-play on CARLA maps. We provide an overview of the
+        <strong>TLDR:</strong> We have built an open-source self-play training framework and corresponding
+        set of agents that are zero-shot near-SOTA across planning benchmarks. Our agents are trained entirely on
+        synthetic data by driving in CARLA maps. We provide an overview of the
         performance of our agents, the simulator, and visualizations of their behavior.
       </p>
 
@@ -45,9 +45,9 @@
       </p>
 
       <p>
-        Last year, Apple shocked the industry by demonstrating that large-scale self-play reinforcement
-        learning, trained with just synthetic data, produces policies that can zero-shot generalize to
-        new scenarios. Their policy <a href="https://arxiv.org/abs/2502.03349">GIGAFLOW</a> achieved state-of-the-art zero-shot planning performance on
+        Last year, a team of Apple researchers demonstrated that large-scale self-play reinforcement
+        learning, trained with just synthetic data, is capable of producing policies that can zero-shot
+        generalize to new scenarios. Their policy <a href="https://arxiv.org/abs/2502.03349">GIGAFLOW</a> achieved state-of-the-art zero-shot planning performance on
         the community’s standard planning benchmarks, offering a promising new direction to solve the
         long-tail scenarios that have plagued the field for over a decade.
       </p>
@@ -55,10 +55,9 @@
       <p>
         Despite their appeal, there unfortunately is still no canonical implementation of these ideas,
         preventing the virtuous cycle of open-source development that has accelerated fields like
-        computer vision and language modeling. While industry teams were able to reproduce GIGAFLOW
-        (<a href="https://arxiv.org/abs/2607.13028">Wu et al., 2026</a>), this left academics unable to contribute further to
-        the planning frontier as the associated cost of reproducing and building upon GIGAFLOW was too
-        high. The prior open-source work that we build on
+        computer vision and language modeling. While some industry teams were able to reproduce GIGAFLOW
+        (<a href="https://arxiv.org/abs/2607.13028">Wu et al., 2026</a>), to date there is no open-source reproduction available
+        that allows the community to build upon and contribute to the current planning frontier. The prior open-source work that we build on
         (<a href="https://arxiv.org/abs/2408.01584">GPUDrive</a>,
         <a href="https://github.com/Emerge-Lab/PufferDrive">PufferDrive</a>,
         <a href="https://neurips.cc/virtual/2026/poster/139295">Distelzweig et al., 2026</a>) laid the
