@@ -243,7 +243,7 @@ td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-num
 .legend li { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
 .swatch { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 2px; }
 .swatch-followed { background: #f4f4f4; border: 1px solid var(--border); }
-.swatch-car { background: #f57c0a; }
+.swatch-car { background: #a78bfa; }
 .swatch-goal { background: transparent; border: 2px solid #38bdf8; border-radius: 50%; }
 .swatch-light { width: 1.5rem; height: 0.3rem; background: linear-gradient(90deg, #ef4444 0 33%, #facc15 33% 66%, #22c55e 66%); }
 .swatch-edge { width: 1.5rem; height: 0.2rem; background: #f2c230; }
