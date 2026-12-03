@@ -136,17 +136,16 @@
       </figure>
 
       <p>
-        The policy itself is small: a feed-forward network with about 3.8 million parameters and no
-        memory. Small encoders embed the ego state, nearby lanes, road boundaries, other agents, and
-        traffic controls; each set is max-pooled and the result is passed through a three-layer MLP
-        that outputs a discrete driving action.
+        Scaled to a trillion steps on KE:SAI’s RTX PRO 6000 compute cluster, our agents learn generalizable
+        driving skills that transfer across benchmarks and set near-SOTA scores on every benchmark
+        before any benchmark-specific fine-tuning. As a measure of the agents’ robustness, in the scenario below they drive for about 3 simulated years between infractions (a collision or leaving the
+        road), or equivalently about 680,000 kilometers. This robustness
+        comes despite relying on a tiny permutation-invariant neural network, with just 3.8 million
+        parameters and no memory.
       </p>
 
       <p>
-        Trained for a trillion steps on KE:SAI’s RTX PRO 6000 compute cluster, our agents learn generalizable
-        driving skills that transfer across benchmarks and set near-SOTA scores on every benchmark
-        before any benchmark-specific fine-tuning. As a measure of the agents’ robustness, in the scenario below they drive for about 3 simulated years between infractions (a collision or leaving the
-        road), or equivalently about 680,000 kilometers. The interactive replays below show
+        The interactive replays below show
         randomly sampled rollouts of our policy, without any cherry-picking.
         These run in self-play mode, so every car is an instance of the same policy.
         Note the chaos of the scene. Our agents learn to navigate complex scenarios by training in exactly this environment.
