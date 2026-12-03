@@ -1,14 +1,13 @@
-// Town replay switcher: the first replay loads by itself once the figure is about to scroll into view.
+// Town replay switcher: the first replay loads by itself with the page.
 (function () {
   const figure = document.getElementById('rollouts');
   if (!figure) return;
 
   const ROLLOUT_DIR = '../rollouts';
   const DOWNLOAD_SIZE_LABEL = { agents_50: 'about 12 MB', agents_150: 'about 39 MB' };
-  const AUTOLOAD_MARGIN = '800px 0px';
 
   const frame = figure.querySelector('iframe');
-  const loadButton = figure.querySelector('.rollout-load');
+  const loadingNote = figure.querySelector('.rollout-load');
   const sizeLabel = figure.querySelector('.rollout-load-size');
   const openLink = figure.querySelector('.rollout-open');
   const selection = { density: 'agents_150', town: 'Town10HD' };
@@ -39,22 +38,14 @@
   function startReplay() {
     if (replayRequested) return;
     replayRequested = true;
-    loadButton.hidden = true;
-    frame.hidden = false;
     showSelection();
   }
 
-  loadButton.addEventListener('click', startReplay);
+  frame.addEventListener('load', () => {
+    loadingNote.hidden = true;
+    frame.hidden = false;
+  });
   showSelection();
 
-  if (!('IntersectionObserver' in window)) {
-    startReplay();
-    return;
-  }
-  const observer = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    observer.disconnect();
-    startReplay();
-  }, { rootMargin: AUTOLOAD_MARGIN });
-  observer.observe(figure);
+  startReplay();
 })();

@@ -227,14 +227,11 @@ td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-num
 }
 .rollout-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .rollout-load {
-  position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 0.3rem; cursor: pointer;
-  font: inherit; color: var(--text); background: transparent; border: 0;
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.3rem; pointer-events: none;
+  color: var(--text);
 }
-.rollout-load strong {
-  padding: 0.65rem 1.15rem; border-radius: 0.5rem;
-  background: var(--accent); color: var(--accent-contrast);
-}
+.rollout-load[hidden] { display: none; }
 .rollout-load-size { color: var(--muted); font-size: 0.88rem; }
 
 .legend {
