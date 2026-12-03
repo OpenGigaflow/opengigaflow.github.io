@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Announcing OpenGigaflow</title>
-  <meta name="description" content="An open-source training framework and corresponding set of trained agents that are near-SOTA on planning benchmarks.">
+  <meta name="description" content="An open-source training framework and a corresponding set of trained agents that are near-SOTA on planning benchmarks.">
   <link rel="stylesheet" href="../assets/style.css?v=11">
 </head>
 <body>
@@ -31,8 +31,7 @@
 
     <article class="narrow prose">
       <p class="tldr">
-        <strong>TLDR:</strong> We have built an open-source self-play training framework and corresponding
-        set of trained agents that are zero-shot near-SOTA across planning benchmarks. Our agents are trained entirely on
+        <strong>TLDR:</strong> We have built an open-source self-play training framework and a corresponding set of trained agents that are zero-shot near-SOTA across planning benchmarks. Our agents are trained entirely on
         synthetic data by driving in CARLA maps. We provide an overview of the
         performance of our agents, the simulator, and visualizations of their behavior.
       </p>
@@ -46,15 +45,14 @@
 
       <p>
         Last year, a team of Apple researchers demonstrated that large-scale self-play reinforcement
-        learning, trained with just synthetic data, is capable of producing policies that can zero-shot
-        generalize to new scenarios. Their policy <a href="https://arxiv.org/abs/2502.03349">GIGAFLOW</a> achieved state-of-the-art zero-shot planning performance on
+        learning, using just synthetic data, is capable of producing policies that can zero-shot
+        generalize to new scenarios. Their policy, <a href="https://arxiv.org/abs/2502.03349">GIGAFLOW</a>, achieved state-of-the-art zero-shot planning performance on
         the community’s standard planning benchmarks, offering a promising new direction to solve the
         long-tail scenarios that have plagued the field for over a decade.
       </p>
 
       <p>
-        Despite their appeal, there unfortunately is still no canonical implementation of these ideas,
-        preventing the virtuous cycle of open-source development that has accelerated fields like
+        Although these ideas are appealing, there unfortunately is still no canonical implementation of them, which prevents the virtuous cycle of open-source development that has accelerated fields like
         computer vision and language modeling. While some industry teams were able to reproduce GIGAFLOW
         (<a href="https://arxiv.org/abs/2607.13028">Wu et al., 2026</a>), to date there is no open-source reproduction available
         that allows the community to build upon and contribute to the current planning frontier. The prior open-source work that we build on
@@ -75,7 +73,7 @@
       <p>
         OpenGigaflow uses efficient C code and custom Triton and CUDA GPU kernels to simulate and train on
         millions of steps of agent experience per second to create diverse driving experience.
-        Comparing to other behavioral simulators, it appears to be the fastest open-source
+        Compared with other behavioral simulators, it appears to be the fastest open-source
         simulator and matches or exceeds the performance of closed-source simulators.
       </p>
 
@@ -141,13 +139,12 @@
       </p>
 
       <p>
-        Scaling to a trillion training steps on KE:SAI’s RTX PRO 6000 compute cluster, our agents learn generalizable
-        driving skills that transfer across benchmarks and set a near-SOTA score across every benchmark
-        before any benchmark-specific fine-tuning. To get a sense of the agent robustness, the below
-        scenario can be run for about 3 simulated years between infractions (a collision or leaving the
+        Trained for a trillion steps on KE:SAI’s RTX PRO 6000 compute cluster, our agents learn generalizable
+        driving skills that transfer across benchmarks and set near-SOTA scores on every benchmark
+        before any benchmark-specific fine-tuning. As a measure of the agents’ robustness, in the scenario below they drive for about 3 simulated years between infractions (a collision or leaving the
         road), or equivalently about 680,000 kilometers. The interactive replays below show
         randomly sampled rollouts of our policy, without any cherry-picking.
-        This is running in self-play mode, so every car is an instance of the same policy.
+        These run in self-play mode, so every car is an instance of the same policy.
         Note the chaos of the scene. This is the training environment that leads to our agents developing
         skills to navigate complex scenarios.
       </p>
@@ -184,13 +181,12 @@
           <li><span class="swatch swatch-edge"></span>Road edges</li>
         </ul>
         <figcaption>
-          Two minutes of self-play in each of the 8 CARLA towns, following a random car and its goals. Scroll to zoom, right-drag to orbit, press Esc to stop following and click another car to follow it. <a class="rollout-open" href="#" target="_blank" rel="noopener">Open full screen</a>
+          Two minutes of self-play in each of the 8 CARLA towns, following a random car and its goals. Scroll to zoom, right-drag to orbit, and press Esc to stop following, then click another car to follow it. <a class="rollout-open" href="#" target="_blank" rel="noopener">Open full screen</a>
         </figcaption>
       </figure>
 
       <p>
-        While going hundreds of thousands of kilometers between infractions is exciting, the above videos are
-        self-play results, of agents playing against agents they were trained with on in-distribution maps, so they don’t reflect
+        While going hundreds of thousands of kilometers between infractions is exciting, the replays above are self-play results of agents playing against agents they were trained with on in-distribution maps, so they don’t reflect
         generalization to unseen agent behaviors. To demonstrate the generalization capabilities of our
         agents, we evaluate them zero-shot on standard benchmarks, where they perform near the
         state-of-the-art policies specifically trained for these benchmarks.
@@ -233,8 +229,7 @@
       </p>
 
       <p>
-        To demonstrate the capabilities of our policy beyond numbers, we construct some challenging rare
-        tail-like scenarios.
+        To demonstrate the capabilities of our policy beyond numbers, we construct some challenging, rare, tail-like scenarios.
       </p>
       <figure class="gallery">
         <div class="segmented gallery-rail" role="group" aria-label="Scenario">
