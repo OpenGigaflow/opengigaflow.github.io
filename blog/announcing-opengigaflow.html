@@ -134,6 +134,13 @@
       </figure>
 
       <p>
+        The policy itself is small: a feed-forward network with about 3.8 million parameters and no
+        memory. Small encoders embed the ego state, nearby lanes, road boundaries, other agents, and
+        traffic controls; each set is max-pooled and the result is passed through a three-layer MLP
+        that outputs a discrete driving action.
+      </p>
+
+      <p>
         Scaling to a trillion training steps on KE:SAI’s RTX PRO 6000 compute cluster, our agents learn generalizable
         driving skills that transfer across benchmarks and set a near-SOTA score across every benchmark
         before any benchmark-specific fine-tuning. To get a sense of the agent robustness, the below
@@ -243,8 +250,9 @@
       </figure>
 
       <p>
-        The policy can also drive a steering wheel; the following videos show a 3D rendering of the
-        towns with the policy navigating a series of highly chaotic scenes created in CARLA towns.
+        The following videos show a 3D rendering of the towns with the policy navigating a series of
+        highly chaotic scenes created in CARLA towns. The physical steering wheel is only a display: it
+        mirrors the policy’s steering commands and is not part of the control loop.
       </p>
       <figure class="gallery">
         <div class="segmented gallery-rail" role="group" aria-label="Town">
