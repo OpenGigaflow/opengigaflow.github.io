@@ -15,7 +15,7 @@
   let replayRequested = false;
 
   function replayUrl() {
-    return `${ROLLOUT_DIR}/${selection.density}/${selection.town}.html?v=2`;
+    return `${ROLLOUT_DIR}/${selection.density}/${selection.town}.html?v=3`;
   }
 
   function showSelection() {
